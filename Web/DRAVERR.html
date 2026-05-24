@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaxiConnect Driver App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* APP */
+
+.app{
+    max-width:430px;
+    margin:auto;
+    min-height:100vh;
+    padding:18px 16px 110px;
+}
+
+/* HEADER */
+
+.header{
+    background:#111827;
+    border-radius:24px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LOGO */
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#14b8a6,#06b6d4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:700;
+    color:#04151f;
+    box-shadow:0 10px 20px rgba(20,184,166,0.35);
+}
+
+.logo-text h2{
+    font-size:20px;
+}
+
+.logo-text p{
+    color:#94a3b8;
+    font-size:12px;
+}
+
+/* STATUS */
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(34,197,94,0.15);
+    padding:8px 14px;
+    border-radius:16px;
+    font-size:12px;
+    font-weight:600;
+    color:#22c55e;
+}
+
+/* ACTIVE DOT */
+
+.dot{
+    width:10px;
+    height:10px;
+    background:#22c55e;
+    border-radius:50%;
+    box-shadow:0 0 10px #22c55e;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    50%{
+        transform:scale(1.4);
+        opacity:0.6;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+/* DRIVER */
+
+.driver{
+    margin-top:20px;
+}
+
+.driver h3{
+    font-size:22px;
+}
+
+.driver p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:4px;
+}
+
+/* CARD */
+
+.card{
+    background:#111827;
+    border-radius:24px;
+    padding:20px;
+    margin-bottom:18px;
+}
+
+/* TITLE */
+
+.title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+.title h2{
+    font-size:18px;
+}
+
+/* BUTTON */
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    background:#14b8a6;
+    color:#04151f;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:18px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.02);
+}
+
+/* TODAY */
+
+.today{
+    display:none;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.stat{
+    background:#1e293b;
+    border-radius:18px;
+    padding:16px;
+}
+
+.stat h1{
+    font-size:24px;
+}
+
+.stat p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* INFO */
+
+.info-box{
+    background:#1e293b;
+    border-radius:18px;
+    padding:16px;
+    margin-top:14px;
+}
+
+.info-box small{
+    color:#94a3b8;
+    display:block;
+    margin-bottom:6px;
+}
+
+/* SCAN */
+
+.scan{
+    text-align:center;
+}
+
+.scan-box{
+    width:170px;
+    height:170px;
+    background:#1e293b;
+    border-radius:24px;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    border:2px dashed rgba(20,184,166,0.4);
+}
+
+/* ANNOUNCEMENTS */
+
+.announcement{
+    background:#1e293b;
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:12px;
+    border-left:4px solid #14b8a6;
+}
+
+.announcement h4{
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+.announcement p{
+    color:#94a3b8;
+    font-size:12px;
+}
+
+/* DOCUMENTS */
+
+.upload-box{
+    background:#1e293b;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    border:2px dashed rgba(20,184,166,0.4);
+}
+
+.upload-icon{
+    font-size:60px;
+    margin-bottom:12px;
+}
+
+.upload-box p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+#uploadArea{
+    display:none;
+    margin-top:18px;
+}
+
+input[type="file"]{
+    width:100%;
+    color:white;
+    margin-top:10px;
+}
+
+/* ALERT */
+
+.alert-box{
+    background:#1e293b;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:14px;
+}
+
+.alert-box h4{
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+.alert-box p{
+    color:#94a3b8;
+    font-size:12px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:420px;
+    background:#111827;
+    border-radius:24px;
+    padding:14px;
+    display:flex;
+    justify-content:space-around;
+    z-index:100;
+}
+
+.nav{
+    text-align:center;
+    color:#94a3b8;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.nav.active{
+    color:#14b8a6;
+    font-weight:700;
+}
+
+.nav span{
+    display:block;
+    font-size:22px;
+    margin-bottom:4px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HOME SECTION -->
+
+    <div
+    id="homeSection"
+    class="section active"
+    >
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div class="top">
+
+                <div class="logo-box">
+
+                    <div class="logo">
+                        TC
+                    </div>
+
+                    <div class="logo-text">
+
+                        <h2>TaxiConnect</h2>
+
+                        <p>Driver App</p>
+
+                    </div>
+
+                </div>
+
+                <div class="status">
+
+                    <div class="dot"></div>
+
+                    ACTIVE
+
+                </div>
+
+            </div>
+
+            <div class="driver">
+
+                <h3>
+                    Mthetho Dlamini
+                </h3>
+
+                <p>
+                    Taxi CA 483-221
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- TODAY -->
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Today
+                </h2>
+
+                <button
+                onclick="showToday()"
+                style="
+                border:none;
+                background:#14b8a6;
+                padding:10px 14px;
+                border-radius:12px;
+                font-weight:700;
+                cursor:pointer;
+                ">
+                    View
+                </button>
+
+            </div>
+
+            <div
+            class="today"
+            id="todayBox"
+            >
+
+                <div class="stats">
+
+                    <div class="stat">
+
+                        <h1>
+                            92
+                        </h1>
+
+                        <p>
+                            Passengers
+                        </p>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <h1>
+                            R2480
+                        </h1>
+
+                        <p>
+                            Money Made
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-box">
+
+                    <small>
+                        Trips Completed
+                    </small>
+
+                    <strong>
+                        7 Trips
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SCAN -->
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Scan Passenger
+                </h2>
+
+            </div>
+
+            <div class="scan">
+
+                <div class="scan-box">
+                    📷
+                </div>
+
+                <p
+                style="
+                color:#94a3b8;
+                margin-top:16px;
+                font-size:13px;
+                ">
+                    Scan passenger QR code
+                </p>
+
+            </div>
+
+            <button class="btn">
+                Start Scan
+            </button>
+
+        </div>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Announcements
+                </h2>
+
+            </div>
+
+            <div class="announcement">
+
+                <h4>
+                    🚨 Traffic Alert
+                </h4>
+
+                <p>
+                    Avoid CBD road after 4PM today.
+                </p>
+
+            </div>
+
+            <div class="announcement">
+
+                <h4>
+                    📢 Taxi Inspection
+                </h4>
+
+                <p>
+                    Vehicle inspections tomorrow morning.
+                </p>
+
+            </div>
+
+            <div class="announcement">
+
+                <h4>
+                    ⛽ Fuel Update
+                </h4>
+
+                <p>
+                    Fuel prices increase next week.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DRIVER SECTION -->
+
+    <div
+    id="driverSection"
+    class="section"
+    >
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Driver Information
+                </h2>
+
+            </div>
+
+            <div class="info-box">
+
+                <small>
+                    Full Name
+                </small>
+
+                <strong>
+                    Mthetho Dlamini
+                </strong>
+
+                <hr style="margin:16px 0;border:1px solid rgba(255,255,255,0.05);">
+
+                <small>
+                    Taxi Number
+                </small>
+
+                <strong>
+                    CA 483-221
+                </strong>
+
+                <hr style="margin:16px 0;border:1px solid rgba(255,255,255,0.05);">
+
+               <small>
+					Taxi Association
+				</small>
+
+			   <strong>
+				   Cape Town Central Taxi Association
+			  </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DOCUMENT SECTION -->
+
+    <div
+    id="documentSection"
+    class="section"
+    >
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Upload Documents
+                </h2>
+
+            </div>
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <p>
+                    Upload license, permit or taxi documents
+                </p>
+
+                <button
+                class="btn"
+                onclick="showUpload()"
+                >
+                    Upload File
+                </button>
+
+                <div id="uploadArea">
+
+                    <input type="file">
+
+                    <button class="btn">
+                        Submit Document
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ALERT SECTION -->
+
+    <div
+    id="alertSection"
+    class="section"
+    >
+
+        <div class="card">
+
+            <div class="title">
+
+                <h2>
+                    Driver Alerts
+                </h2>
+
+            </div>
+
+            <div
+            class="alert-box"
+            style="
+            border-left:4px solid #ef4444;
+            "
+            >
+
+                <h4>
+                    ⚠️ License Expiring Soon
+                </h4>
+
+                <p>
+                    Your driver license expires in 14 days.
+                </p>
+
+            </div>
+
+            <div
+            class="alert-box"
+            style="
+            border-left:4px solid #f59e0b;
+            "
+            >
+
+                <h4>
+                    📄 Permit Verification Needed
+                </h4>
+
+                <p>
+                    Please upload your updated taxi permit.
+                </p>
+
+            </div>
+
+            <div
+            class="alert-box"
+            style="
+            border-left:4px solid #22c55e;
+            "
+            >
+
+                <h4>
+                    ✅ Vehicle Inspection Approved
+                </h4>
+
+                <p>
+                    Your taxi passed the latest inspection.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<div class="navbar">
+
+    <div
+    class="nav active"
+    onclick="showSection('homeSection',this)"
+    >
+
+        <span>🏠</span>
+
+        Home
+
+    </div>
+
+    <div
+    class="nav"
+    onclick="showSection('driverSection',this)"
+    >
+
+        <span>👨‍✈️</span>
+
+        Driver
+
+    </div>
+
+    <div
+    class="nav"
+    onclick="showSection('documentSection',this)"
+    >
+
+        <span>📄</span>
+
+        Documents
+
+    </div>
+
+    <div
+    class="nav"
+    onclick="showSection('alertSection',this)"
+    >
+
+        <span>⚠️</span>
+
+        Alerts
+
+    </div>
+
+</div>
+
+<script>
+
+function showToday(){
+
+    const box =
+    document.getElementById("todayBox");
+
+    if(box.style.display === "block"){
+
+        box.style.display = "none";
+
+    }
+
+    else{
+
+        box.style.display = "block";
+
+    }
+
+}
+
+function showUpload(){
+
+    const area =
+    document.getElementById("uploadArea");
+
+    if(area.style.display === "block"){
+
+        area.style.display = "none";
+
+    }
+
+    else{
+
+        area.style.display = "block";
+
+    }
+
+}
+
+function showSection(sectionId,element){
+
+    const sections =
+    document.querySelectorAll(".section");
+
+    sections.forEach(section=>{
+
+        section.classList.remove("active");
+
+    });
+
+    document
+    .getElementById(sectionId)
+    .classList.add("active");
+
+    const navs =
+    document.querySelectorAll(".nav");
+
+    navs.forEach(nav=>{
+
+        nav.classList.remove("active");
+
+    });
+
+    element.classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

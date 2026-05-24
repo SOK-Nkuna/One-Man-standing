@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TaxiConnect Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+    color:white;
+    position:relative;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(20,184,166,0.10);
+    border-radius:50%;
+    top:-150px;
+    right:-150px;
+    filter:blur(90px);
+}
+
+.background2{
+    position:fixed;
+    width:400px;
+    height:400px;
+    background:rgba(6,182,212,0.08);
+    border-radius:50%;
+    bottom:-120px;
+    left:-120px;
+    filter:blur(90px);
+}
+
+/* APP */
+
+.app{
+    width:100%;
+    max-width:430px;
+    position:relative;
+    z-index:2;
+    padding-bottom:100px;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(160deg,#0f172a,#14213d,#1f4068);
+    border-radius:30px;
+    padding:28px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* TOP */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* LOGO */
+
+.logo-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#14b8a6,#06b6d4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:700;
+    color:#04151f;
+    box-shadow:0 10px 20px rgba(20,184,166,0.35);
+}
+
+.logo-text h2{
+    font-size:22px;
+}
+
+.logo-text p{
+    color:#94a3b8;
+    font-size:12px;
+}
+
+/* PROFILE */
+
+.profile{
+    margin-top:24px;
+}
+
+.profile h3{
+    font-size:24px;
+}
+
+.profile p{
+    color:#94a3b8;
+    margin-top:4px;
+    font-size:13px;
+}
+
+/* WALLET */
+
+.wallet{
+    margin-top:24px;
+    background:rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:22px;
+    backdrop-filter:blur(20px);
+}
+
+.wallet small{
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+.balance{
+    font-size:40px;
+    font-weight:700;
+    margin-top:10px;
+}
+
+/* CARD */
+
+.card{
+    margin-top:18px;
+    background:#111827;
+    border-radius:26px;
+    padding:22px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+
+.title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.title h2{
+    font-size:18px;
+}
+
+/* QR */
+
+.qr{
+    text-align:center;
+}
+
+.qr-box{
+    background:#1e293b;
+    border-radius:24px;
+    padding:20px;
+    margin-top:15px;
+}
+
+.qr img{
+    width:170px;
+    height:170px;
+    border-radius:14px;
+    background:white;
+    padding:10px;
+}
+
+.qr p{
+    color:#94a3b8;
+    margin-top:14px;
+    font-size:13px;
+}
+
+/* TRIPS */
+
+.trip{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1e293b;
+    padding:16px;
+    border-radius:18px;
+    margin-bottom:12px;
+}
+
+.trip:last-child{
+    margin-bottom:0;
+}
+
+.trip-left h4{
+    font-size:14px;
+}
+
+.trip-left p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:3px;
+}
+
+.trip-price{
+    font-weight:700;
+    color:#14b8a6;
+}
+
+/* BUTTON */
+
+.view-btn{
+    border:none;
+    background:#14b8a6;
+    color:#04151f;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* CUSTOMER INFO */
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1e293b;
+    padding:16px;
+    border-radius:18px;
+    margin-bottom:12px;
+}
+
+.info-left h4{
+    font-size:14px;
+}
+
+.info-left p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:3px;
+}
+
+.status{
+    background:rgba(20,184,166,0.15);
+    color:#14b8a6;
+    padding:8px 14px;
+    border-radius:14px;
+    font-size:12px;
+    font-weight:700;
+}
+
+/* COMPLAINT */
+
+textarea{
+    width:100%;
+    min-height:120px;
+    background:#1e293b;
+    border:none;
+    border-radius:18px;
+    padding:16px;
+    color:white;
+    resize:none;
+    font-size:14px;
+    outline:none;
+}
+
+.submit-btn{
+    width:100%;
+    margin-top:14px;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    background:#14b8a6;
+    color:#04151f;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* NAVIGATION */
+
+.navbar{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:420px;
+    background:#111827;
+    border-radius:24px;
+    padding:14px;
+    display:flex;
+    justify-content:space-around;
+    z-index:20;
+}
+
+.nav{
+    text-align:center;
+    color:#94a3b8;
+    font-size:11px;
+    text-decoration:none;
+}
+
+.nav.active{
+    color:#14b8a6;
+    font-weight:700;
+}
+
+.nav span{
+    display:block;
+    font-size:22px;
+    margin-bottom:4px;
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .balance{
+        font-size:34px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="background2"></div>
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="top">
+
+            <div class="logo-box">
+
+                <div class="logo">
+                    TC
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>
+                        TaxiConnect
+                    </h2>
+
+                    <p>
+                        Customer Dashboard
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <h3>
+                Sizwe Mokoena
+            </h3>
+
+            <p>
+                Smart Taxi Passenger Account
+            </p>
+
+        </div>
+
+        <!-- WALLET -->
+
+        <div class="wallet">
+
+            <small>
+                Wallet Balance
+            </small>
+
+            <div class="balance">
+                R420.00
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QR PAYMENT -->
+
+    <div class="card">
+
+        <div class="title">
+
+            <h2>
+                QR Payment
+            </h2>
+
+        </div>
+
+        <div class="qr">
+
+            <div class="qr-box">
+
+                <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=TaxiConnect"
+                alt="QR Code"
+                >
+
+            </div>
+
+            <p>
+                Driver scans your QR code to confirm payment
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT TRIPS -->
+
+    <div class="card">
+
+        <div class="title">
+
+            <h2>
+                Recent Trips
+            </h2>
+
+            <button
+            class="view-btn"
+            onclick="toggleTrips()"
+            >
+                View All
+            </button>
+
+        </div>
+
+        <div class="trip">
+
+            <div class="trip-left">
+
+                <h4>
+                    Taxi Rank → CBD
+                </h4>
+
+                <p>
+                    Today • 08:30 AM
+                </p>
+
+            </div>
+
+            <div class="trip-price">
+                R18
+            </div>
+
+        </div>
+
+        <div class="trip">
+
+            <div class="trip-left">
+
+                <h4>
+                    Campus → Home
+                </h4>
+
+                <p>
+                    Yesterday • 05:15 PM
+                </p>
+
+            </div>
+
+            <div class="trip-price">
+                R25
+            </div>
+
+        </div>
+
+        <div
+        id="moreTrips"
+        style="display:none;"
+        >
+
+            <div class="trip">
+
+                <div class="trip-left">
+
+                    <h4>
+                        Station → Mall
+                    </h4>
+
+                    <p>
+                        Monday • 11:40 AM
+                    </p>
+
+                </div>
+
+                <div class="trip-price">
+                    R20
+                </div>
+
+            </div>
+
+            <div class="trip">
+
+                <div class="trip-left">
+
+                    <h4>
+                        Town → Campus
+                    </h4>
+
+                    <p>
+                        Sunday • 07:10 AM
+                    </p>
+
+                </div>
+
+                <div class="trip-price">
+                    R22
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER INFO -->
+
+    <div class="card">
+
+        <div class="title">
+
+            <h2>
+                Customer Info
+            </h2>
+
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-left">
+
+                <h4>
+                    Account Status
+                </h4>
+
+                <p>
+                    Verified Passenger
+                </p>
+
+            </div>
+
+            <div class="status">
+                ACTIVE
+            </div>
+
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-left">
+
+                <h4>
+                    Credits Earned
+                </h4>
+
+                <p>
+                    Loyalty rewards from completed taxi trips
+                </p>
+
+            </div>
+
+            <div class="status">
+                245 PTS
+            </div>
+
+        </div>
+
+        <div class="info-row">
+
+            <div class="info-left">
+
+                <h4>
+                    Registered Since
+                </h4>
+
+                <p>
+                    January 2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COMPLAINT CENTER -->
+
+    <div class="card">
+
+        <div class="title">
+
+            <h2>
+                Complaint Center
+            </h2>
+
+            <button
+            class="view-btn"
+            onclick="toggleComplaint()"
+            >
+                Write
+            </button>
+
+        </div>
+
+        <div
+        id="complaintBox"
+        style="display:none;"
+        >
+
+            <textarea
+            placeholder="Write your complaint here..."
+            ></textarea>
+
+            <button class="submit-btn">
+                Submit Complaint
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<div class="navbar">
+
+    <a href="#" class="nav active">
+
+        <span>🏠</span>
+
+        Home
+
+    </a>
+
+    <a href="#" class="nav">
+
+        <span>👤</span>
+
+        Customer
+
+    </a>
+
+    <a href="#" class="nav">
+
+        <span>📞</span>
+
+        Support
+
+    </a>
+
+</div>
+
+<script>
+
+function toggleTrips(){
+
+    const trips =
+    document.getElementById("moreTrips");
+
+    if(trips.style.display === "block"){
+
+        trips.style.display = "none";
+
+    }
+
+    else{
+
+        trips.style.display = "block";
+
+    }
+
+}
+
+function toggleComplaint(){
+
+    const box =
+    document.getElementById("complaintBox");
+
+    if(box.style.display === "block"){
+
+        box.style.display = "none";
+
+    }
+
+    else{
+
+        box.style.display = "block";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
